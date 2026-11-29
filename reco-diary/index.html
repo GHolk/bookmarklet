@@ -807,6 +807,7 @@ let $id = new Proxy({}, {
           timeUpdateState: null,
           timeUpdateEvent(evt) {
               const now = Date.now()
+              const evt0 = this.timeUpdateState
               this.timeUpdateState = evt
               if (evt == 'start') {
                   this.chunkStartTime = now
@@ -823,7 +824,9 @@ let $id = new Proxy({}, {
               }
               else if (evt == 'stop') {
                   this.timeUpdateToggle(false)
-                  this.chunkTotalTime += (now - this.chunkStartTime)
+                  if (evt0 != 'pause') {
+                      this.chunkTotalTime += (now - this.chunkStartTime)
+                  }
               }
           },
           timeUpdateIntervalId: null,
